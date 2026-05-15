@@ -40,7 +40,7 @@ HID Genericインタフェース(IF1)は64バイト固定のIN/OUTレポート�
 | `0x02` | `GET_DEVINFO`   | なし                                      | [devinfo_payload](#devinfo_payload-60-b)        |
 | `0x10` | `SET_KEY`       | `uint8_t keycode`                         | エコーのみ                                      |
 | `0x11` | `SET_INTERVAL`  | `uint16_t interval_ms` (10–10000)         | エコーのみ                                      |
-| `0x12` | `SET_PRESS`     | `uint16_t press_ms` (1–500, interval未満) | エコーのみ                                      |
+| `0x12` | `SET_PRESS`     | `uint16_t press_ms` (1以上, interval未満) | エコーのみ                                      |
 | `0x13` | `SET_ENABLED`   | `uint8_t enabled` (0/1)                   | エコーのみ                                      |
 | `0x14` | `SET_LABEL`     | `char label[<=31]` (UTF-8, NUL終端可)     | エコーのみ                                      |
 | `0x15` | `SET_WATCHDOG`  | `uint16_t watchdog_ms` (0–60000, 0=無効)  | エコーのみ                                      |

@@ -69,7 +69,7 @@ static bool load_from_flash(void) {
     g_cfg.label[LABEL_MAX_LEN - 1] = '\0';
 
     if (g_cfg.interval_ms < INTERVAL_MIN_MS || g_cfg.interval_ms > INTERVAL_MAX_MS) return false;
-    if (g_cfg.press_ms < PRESS_MIN_MS || g_cfg.press_ms > PRESS_MAX_MS) return false;
+    if (g_cfg.press_ms < PRESS_MIN_MS) return false;
     if (g_cfg.press_ms >= g_cfg.interval_ms) return false;
     if (g_cfg.watchdog_ms > WATCHDOG_MAX_MS) return false;
     return true;
@@ -102,7 +102,7 @@ bool config_set_interval(uint16_t interval_ms) {
 }
 
 bool config_set_press(uint16_t press_ms) {
-    if (press_ms < PRESS_MIN_MS || press_ms > PRESS_MAX_MS) return false;
+    if (press_ms < PRESS_MIN_MS) return false;
     if (press_ms >= g_cfg.interval_ms) return false;
     if (g_cfg.press_ms != press_ms) {
         g_cfg.press_ms = press_ms;

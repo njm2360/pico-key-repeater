@@ -34,7 +34,6 @@
 #define INTERVAL_MIN_MS       10
 #define INTERVAL_MAX_MS       10000
 #define PRESS_MIN_MS          1
-#define PRESS_MAX_MS          500
 #define IDENTIFY_MAX_SEC      10
 #define WATCHDOG_MAX_MS       60000
 
