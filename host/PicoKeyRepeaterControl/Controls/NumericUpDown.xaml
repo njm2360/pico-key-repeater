@@ -1,0 +1,35 @@
+<UserControl x:Class="PicoKeyRepeaterControl.Controls.NumericUpDown"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FocusVisualStyle="{x:Null}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="18"/>
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="_text"
+                 Grid.Column="0"
+                 VerticalContentAlignment="Center"
+                 LostFocus="Text_LostFocus"
+                 PreviewKeyDown="Text_PreviewKeyDown"
+                 PreviewMouseWheel="Text_PreviewMouseWheel"/>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <RepeatButton Grid.Row="0"
+                          Content="▲"
+                          FontSize="8"
+                          Padding="0"
+                          Click="Up_Click"
+                          Focusable="False"/>
+            <RepeatButton Grid.Row="1"
+                          Content="▼"
+                          FontSize="8"
+                          Padding="0"
+                          Click="Down_Click"
+                          Focusable="False"/>
+        </Grid>
+    </Grid>
+</UserControl>
